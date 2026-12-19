@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Traceframe: Free Image Metadata Viewer &amp; EXIF Stripper</title>
+  <meta name="description" content="Inspect EXIF, GPS, IPTC and C2PA markers in your browser, then strip metadata losslessly from JPEG and PNG. Free, private, no uploads.">
+  <link rel="canonical" href="https://dexomnia.github.io/traceframe/">
+  <meta name="theme-color" content="#10231F">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Traceframe">
+  <meta property="og:title" content="Traceframe — See what your image carries">
+  <meta property="og:description" content="Browser-only image metadata and provenance inspector. Read AI markers, camera data and C2PA clues, then strip metadata losslessly.">
+  <meta property="og:url" content="https://dexomnia.github.io/traceframe/">
+  <meta property="og:image" content="https://dexomnia.github.io/traceframe/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#tool">Skip to the inspector</a>
+
+  <header class="hero" id="top">
+    <div class="wrap">
+      <nav class="topbar" aria-label="Primary">
+        <a class="brand" href="#top" aria-label="Traceframe home">
+          <img src="assets/favicon.svg" alt="" width="30" height="30">
+          <span>Traceframe</span>
+        </a>
+        <div class="topbar-right">
+          <a href="#reads">What it reads</a>
+          <a href="#limits">Limits</a>
+          <a href="#faq">FAQ</a>
+          <span class="local-pill"><span class="dot" aria-hidden="true"></span>Runs locally</span>
+        </div>
+      </nav>
+
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Image provenance desk / browser-only</p>
+          <h1>See what your image carries<span class="h1-dot">.</span></h1>
+          <p class="lede">Drop a photo to read its camera, editing, location, AI-marker and C2PA provenance clues, then strip identifying metadata without re-encoding a single pixel.</p>
+          <p class="trust">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 10V8a5 5 0 0 1 10 0v2m-11 0h12v10H6V10Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="15" r="1.4" fill="currentColor"/></svg>
+            Nothing leaves this device. No upload, no account, no tracking.
+          </p>
+          <div class="format-line" aria-hidden="true">
+            <span>EXIF</span><span>XMP</span><span>IPTC</span><span>PNG text</span><span>C2PA</span>
+          </div>
+        </div>
+
+        <div class="intake" id="tool">
+          <span class="crop-marks" aria-hidden="true"></span>
+          <div class="intake-head">
+            <span>Image intake</span>
+            <span class="intake-tag">Processed locally</span>
+          </div>
+
+          <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Choose an image or drop one here">
+            <input type="file" id="file-input" accept="image/jpeg,image/png,image/webp,image/avif,image/heic,image/heif,.jpg,.jpeg,.png,.webp,.avif,.heic,.heif" hidden>
+            <span class="drop-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" width="34" height="34"><path d="M24 31V13m0 0-7 7m7-7 7 7M11 33v3a3 3 0 0 0 3 3h20a3 3 0 0 0 3-3v-3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <p class="drop-title">Drop an image here</p>
+            <p class="drop-sub">or <span class="link-look">choose a file</span></p>
+            <p class="drop-formats">JPEG / PNG / WebP / AVIF / HEIC &nbsp;·&nbsp; up to 50 MB</p>
+            <span class="loading-mark" aria-hidden="true">Reading metadata<span>…</span></span>
+          </div>
+
+          <div class="sample-row">
+            <span>No file handy?</span>
+            <button class="text-link" id="sample-camera" type="button">Try a camera JPEG</button>
+            <button class="text-link" id="sample-ai" type="button">Try an AI-marked PNG</button>
+          </div>
+          <p class="intake-note">Both samples are illustrative files shipped with Traceframe.</p>
+          <div class="error" id="error" role="alert" hidden></div>
+          <p class="sr-only" id="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="result-wrap" id="result" hidden aria-live="polite">
+      <div class="wrap" id="result-content"></div>
+    </section>
+
+    <section class="editorial" id="reads">
+      <div class="wrap">
+        <div class="section-intro">
+          <p class="kicker">What it reads</p>
+          <h2>Four kinds of evidence, one local pass.</h2>
+          <p class="section-lede">Traceframe reads the metadata containers that cameras, editors and generators write into image files. It shows you the claims, not a made-up truth score.</p>
+        </div>
+        <div class="read-grid">
+          <article class="read-item">
+            <h3>Camera and capture</h3>
+            <p>Make, model, lens, shutter speed, aperture, ISO and capture date from EXIF. Useful when a file claims to come straight from a camera, or when it quietly doesn't.</p>
+          </article>
+          <article class="read-item">
+            <h3>Edits and software</h3>
+            <p>Software, CreatorTool and processing-history tags surface editors like Photoshop, Lightroom, Snapseed, GIMP or Topaz. An edit tag is not a verdict, just a step in the file's history.</p>
+          </article>
+          <article class="read-item">
+            <h3>AI-generation markers</h3>
+            <p>IPTC <code>DigitalSourceType</code> declarations such as <code>trainedAlgorithmicMedia</code>, generator names like ComfyUI, Automatic1111, Midjourney or Firefly, PNG <code>parameters</code> recipes, negative prompts and node workflows.</p>
+          </article>
+          <article class="read-item">
+            <h3>Location, provenance and text</h3>
+            <p>Exact GPS coordinates with a warning and an opt-in map link, C2PA / Content Credentials container markers, JPEG comments and PNG text chunks. Nothing is fetched to show it.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial editorial-tight" id="limits">
+      <div class="wrap">
+        <div class="limits">
+          <div>
+            <p class="kicker kicker-light">What it will not tell you</p>
+            <h2>Metadata is a claim, not a verdict.</h2>
+          </div>
+          <ul class="limits-list">
+            <li><strong>No marker is not proof of anything.</strong> Most social platforms strip metadata on upload. A clean file can be real, edited or AI-generated.</li>
+            <li><strong>A marker is a strong clue, not authentication.</strong> Tags can be added, edited or wiped by anyone with the right tool.</li>
+            <li><strong>C2PA markers are not signature-verified here.</strong> Traceframe only detects a provenance container. Validate it with a C2PA verifier before relying on it.</li>
+            <li><strong>No machine-learning guess.</strong> Traceframe reads what is written in the file. It does not upload pixels or estimate "percent AI".</li>
+            <li><strong>Images only.</strong> Video, audio, SVG and documents are out of scope. Lossless stripping is implemented for JPEG and PNG only.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial" id="stripping">
+      <div class="wrap">
+        <div class="section-intro">
+          <p class="kicker">Lossless by design</p>
+          <h2>Strip the metadata. Keep every pixel.</h2>
+          <p class="section-lede">Screenshotting or exporting through an editor re-compresses the image. Traceframe removes metadata containers directly from the file structure and copies the coded image data untouched.</p>
+        </div>
+        <ol class="steps">
+          <li>
+            <span class="step-num">1</span>
+            <h3>Read the container</h3>
+            <p>JPEG segments or PNG chunks are parsed in memory. Nothing is sent to a server.</p>
+          </li>
+          <li>
+            <span class="step-num">2</span>
+            <h3>Drop metadata blocks</h3>
+            <p>EXIF, XMP, IPTC, comments, PNG text and provenance chunks are removed. Color profiles, transparency and rendering hints stay.</p>
+          </li>
+          <li>
+            <span class="step-num">3</span>
+            <h3>Copy image data byte-for-byte</h3>
+            <p>For JPEG the entropy-coded scan data is untouched. For PNG the IDAT chunks are copied intact. Same pixels, no re-encode.</p>
+          </li>
+        </ol>
+        <p class="strip-supported">Supported for lossless stripping: <strong>JPEG</strong> and <strong>PNG</strong>. WebP, AVIF and HEIC are read-only for now and will never be silently re-encoded.</p>
+      </div>
+    </section>
+
+    <section class="editorial editorial-tight" id="who">
+      <div class="wrap">
+        <div class="who-grid">
+          <div>
+            <p class="kicker">Who it is for</p>
+            <h2>Check before you share.</h2>
+          </div>
+          <div class="who-copy">
+            <p>Journalists and OSINT researchers checking where a photo claims to come from. Sellers who do not want a home address hidden inside a listing photo. Developers debugging camera and editor exports. Anyone who wants to see what a picture carries before posting it.</p>
+            <p>Because everything runs in the browser, you can open Traceframe, put your connection in airplane mode and still inspect a file. No sign-up, no queue, no upload progress bar.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial" id="faq">
+      <div class="wrap">
+        <div class="section-intro">
+          <p class="kicker">Questions, answered</p>
+          <h2>Frequently asked</h2>
+        </div>
+        <div class="faq" id="faq-list">
+          <details>
+            <summary>How do I check if an image is AI-generated?</summary>
+            <p>Drop the image into Traceframe and look at the AI-generation markers. A strong clue is an IPTC <code>DigitalSourceType</code> tag declaring <code>trainedAlgorithmicMedia</code>, or generator parameters embedded by tools like Stable Diffusion, ComfyUI or Automatic1111. If those markers are absent, the image may still be AI-generated: most generators omit them and most platforms strip them.</p>
+          </details>
+          <details>
+            <summary>What is C2PA / Content Credentials?</summary>
+            <p>C2PA is a metadata standard (used by Adobe's Content Credentials) that packages provenance claims and cryptographic signatures into a file. Traceframe flags when a C2PA-style container marker is present so you know to verify it. It does not validate the signature itself.</p>
+          </details>
+          <details>
+            <summary>How do I remove EXIF or GPS from a photo without losing quality?</summary>
+            <p>Load the JPEG or PNG, confirm the report, then click <em>Download clean file</em>. Traceframe deletes metadata segments or chunks while copying the compressed image data unchanged, so pixels and quality stay identical. Keeping a copy of the original is always sensible.</p>
+          </details>
+          <details>
+            <summary>Does missing metadata mean the image is real?</summary>
+            <p>No. Social media, messaging apps and screenshot tools commonly strip metadata. Empty metadata means the file carries no readable claims, not that the pixels are authentic. Likewise, present camera metadata can come from any camera or be written by a script.</p>
+          </details>
+          <details>
+            <summary>Are my images uploaded anywhere?</summary>
+            <p>No. Parsing, detection and stripping all run in JavaScript on your device. The page is a static site with no analytics, no cookies and no third-party requests; fonts are served with the page.</p>
+          </details>
+          <details>
+            <summary>Which formats are supported?</summary>
+            <p>Traceframe reads metadata from JPEG, PNG, WebP, AVIF and HEIC/HEIF up to 50 MB. Lossless metadata stripping is available for JPEG and PNG. Other formats are inspection-only and are never re-encoded automatically.</p>
+          </details>
+          <details>
+            <summary>Can metadata be edited or faked?</summary>
+            <p>Yes, easily. EXIF, XMP and C2PA-like tags can be written by camera software, editors or scripts. Treat every tag as a claim and combine it with other evidence. That is why Traceframe shows the raw fields alongside its summary.</p>
+          </details>
+          <details>
+            <summary>Why does a stripped file still show a color profile?</summary>
+            <p>ICC color profiles and PNG color/transparency hints affect how the image is displayed, not personal information. Traceframe keeps them so the clean file looks the same. It removes identifying metadata such as camera details, dates, GPS and software history.</p>
+          </details>
+          <details>
+            <summary>What about videos?</summary>
+            <p>Video metadata is not supported yet. Loading a video here returns an unsupported-format message. Use dedicated video inspection tools if you need to check a clip.</p>
+          </details>
+          <details>
+            <summary>Is Traceframe free?</summary>
+            <p>Yes. It runs entirely client-side and needs no account or server. If it saves you time, bookmark it and share it with someone who needs to check a photo before trusting it.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-grid">
+      <div>
+        <a class="brand brand-footer" href="#top">
+          <img src="assets/favicon.svg" alt="" width="26" height="26">
+          <span>Traceframe</span>
+        </a>
+        <p class="footer-note">Local image metadata and provenance inspection. No uploads, no accounts, no tracking.</p>
+      </div>
+      <div class="footer-meta">
+        <p><a href="https://github.com/dexomnia/traceframe" rel="noopener">Source on GitHub</a></p>
+        <p>C2PA is a trademark of the Coalition for Content Provenance and Authenticity. Traceframe is independent and not affiliated with it.</p>
+        <p>Metadata formats: EXIF · IPTC · XMP · JPEG/PNG containers · C2PA marker detection.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Traceframe",
+        "url": "https://dexomnia.github.io/traceframe/",
+        "description": "Browser-only image metadata and provenance inspector that reads EXIF, XMP, IPTC, PNG text, AI-generation markers and C2PA container markers, and strips metadata losslessly from JPEG and PNG.",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any modern browser",
+        "browserRequirements": "Requires JavaScript and WebAssembly-free modern browser APIs",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "How do I check if an image is AI-generated?", "acceptedAnswer": { "@type": "Answer", "text": "Open the image in Traceframe and check the AI-generation markers. Strong clues include an IPTC DigitalSourceType declaration such as trainedAlgorithmicMedia, generator names in Software or CreatorTool, or PNG generator parameters and negative prompts. Absence of markers does not prove an image is real because metadata can be omitted or stripped." } },
+          { "@type": "Question", "name": "What is C2PA / Content Credentials?", "acceptedAnswer": { "@type": "Answer", "text": "C2PA is a provenance metadata standard that can carry signed claims about how a file was made or edited. Traceframe detects a C2PA-style container marker but does not verify signatures; use a C2PA verifier for validation." } },
+          { "@type": "Question", "name": "How do I remove EXIF or GPS from a photo without losing quality?", "acceptedAnswer": { "@type": "Answer", "text": "Load a JPEG or PNG into Traceframe and download the clean file. It removes metadata segments or chunks while copying the compressed pixel data unchanged, so the image is not re-encoded." } },
+          { "@type": "Question", "name": "Does missing metadata mean the image is real?", "acceptedAnswer": { "@type": "Answer", "text": "No. Social platforms and messaging apps often strip metadata. Missing metadata means the file carries no readable claims, not that its pixels are authentic." } },
+          { "@type": "Question", "name": "Are my images uploaded anywhere?", "acceptedAnswer": { "@type": "Answer", "text": "No. All parsing and stripping run in your browser. The page is static and makes no network requests with your image." } }
+        ]
+      }
+    ]
+  }
+  </script>
+</body>
+</html>

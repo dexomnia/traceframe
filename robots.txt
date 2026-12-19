@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dexomnia.github.io/traceframe/sitemap.xml

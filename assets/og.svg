@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Traceframe — See what your image carries">
+  <defs>
+    <clipPath id="frame-clip"><rect width="1200" height="630"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#frame-clip)">
+    <!-- ink field -->
+    <rect width="1200" height="630" fill="#10231F"/>
+
+    <!-- registration motif: faint lab frame -->
+    <g fill="none">
+      <rect x="36" y="36" width="1128" height="558" stroke="#16695F" stroke-opacity="0.45" stroke-width="1.5"/>
+      <g stroke="#16695F" stroke-opacity="0.7" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter">
+        <path d="M36 70 L36 36 L70 36"/>
+        <path d="M1130 36 L1164 36 L1164 70"/>
+        <path d="M1164 560 L1164 594 L1130 594"/>
+        <path d="M70 594 L36 594 L36 560"/>
+      </g>
+      <g stroke="#EDF2EE" stroke-opacity="0.28" stroke-width="1.5">
+        <path d="M600 26 L600 46 M590 36 L610 36"/>
+        <path d="M600 584 L600 604 M590 594 L610 594"/>
+        <path d="M26 315 L46 315 M36 305 L36 325"/>
+        <path d="M1154 315 L1174 315 M1164 305 L1164 325"/>
+      </g>
+      <circle cx="600" cy="36" r="7" stroke="#EDF2EE" stroke-opacity="0.22" stroke-width="1.5"/>
+      <circle cx="600" cy="594" r="7" stroke="#EDF2EE" stroke-opacity="0.22" stroke-width="1.5"/>
+    </g>
+
+    <!-- top label -->
+    <polygon points="80,86 88,94 80,102 72,94" fill="#D9482B"/>
+    <text x="108" y="102" font-family="Inter" font-weight="600" font-size="20" letter-spacing="5" fill="#EDF2EE" fill-opacity="0.85">TRACEFRAME</text>
+
+    <!-- headline -->
+    <g font-family="Fraunces" font-weight="700" font-size="82" fill="#EDF2EE" letter-spacing="-1">
+      <text x="80" y="272">See what your image</text>
+      <text x="80" y="378">carries<tspan fill="#D9482B">.</tspan></text>
+    </g>
+
+    <!-- labelled evidence diamond, echo of the favicon mark -->
+    <g transform="translate(404 344)">
+      <polygon points="0,-20 20,0 0,20 -20,0" fill="none" stroke="#16695F" stroke-width="2.5"/>
+      <polygon points="0,-8 8,0 0,8 -8,0" fill="#D9482B"/>
+    </g>
+
+    <!-- subtitle / capability line -->
+    <text x="80" y="470" font-family="Inter" font-weight="500" font-size="22" letter-spacing="0.3" fill="#EDF2EE" fill-opacity="0.78">Camera data · AI markers · C2PA · lossless metadata strip</text>
+
+    <!-- baseline rule -->
+    <rect x="80" y="505" width="1044" height="1.5" fill="#EDF2EE" fill-opacity="0.14"/>
+    <rect x="80" y="505" width="92" height="1.5" fill="#D9482B"/>
+
+    <!-- footer -->
+    <text x="1124" y="558" text-anchor="end" font-family="Inter" font-weight="500" font-size="16" letter-spacing="0.4" fill="#16695F">dexomnia.github.io/traceframe</text>
+  </g>
+</svg>

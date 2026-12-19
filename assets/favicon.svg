@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Traceframe">
+  <!-- ink field -->
+  <rect width="64" height="64" fill="#10231F"/>
+
+  <!-- registration / crop-mark corners -->
+  <g fill="none" stroke="#EDF2EE" stroke-width="4" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M8 22 L8 8 L22 8"/>
+    <path d="M42 8 L56 8 L56 22"/>
+    <path d="M56 42 L56 56 L42 56"/>
+    <path d="M22 56 L8 56 L8 42"/>
+  </g>
+
+  <!-- framed pixel-diamond / lens: the thing the frame carries -->
+  <polygon points="32,17 47,32 32,47 17,32" fill="#D9482B"/>
+  <polygon points="32,25 39,32 32,39 25,32" fill="#EDF2EE"/>
+</svg>

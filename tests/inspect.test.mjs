@@ -185,6 +185,11 @@ test('JPEG C2PA marker detection and preservation rules', async () => {
   assert.ok(markers.includes(0xda), 'SOS kept');
   const cleanSos = segs.find((s) => s.marker === 0xda);
   assert.deepEqual(clean.subarray(cleanSos.start), sos, 'scan bytes untouched');
+
+  // inspectImage exposes a boolean flag plus flat evidence strings (container keeps the object).
+  const report = await inspectImage(bytes, { name: 'synthetic-c2pa.jpg' });
+  assert.equal(report.c2pa, true);
+  assert.ok(report.c2paEvidence.some((e) => /APP11/.test(e)));
 });
 
 test('PNG strip keeps transparency and color chunks', () => {
@@ -221,7 +226,7 @@ test('summary never overclaims on clean or unreadable files', async () => {
   assert.equal(junk.strippable, false);
   assert.equal(junk.summary.state, 'empty');
   assert.throws(() => stripMetadata(junk));
-  assert.throws(() => stripMetadata(Uint8Array.from([0x52, 0x49, 0x46, 0x46, 1, 2, 3, 4, 0x57, 0x45, 0x42, 0x50]), 'webp'));
+  assert.throws(() => stripMetadata(Uint8Array.from([0x52, 0x49, 0x46, 0x46, 1, 2, 3, 4, 0x57, 0x45, 0x42, 0x50]), 'webp'), /only implemented for JPEG and PNG/);
 });
 
 test('analyzeSignals flags declared AI source and editor tags', () => {
